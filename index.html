@@ -394,7 +394,7 @@ li::marker{font-weight:bold;color:var(--marca)}
 <details><summary>Vendi ou abati bens depois do fecho.</summary><p>Passam com os saldos de 31/12. Depois registas a venda ou o abate no TOConline, com a data certa.</p></details>
 <details><summary>Bens com imparidade.</summary><p>Ficam sempre em preparação, mesmo depois de confirmados. No TOConline, preenche a imparidade nos saldos iniciais e só depois finaliza.</p></details></section>
 </main>
-<footer class="limite">Ferramenta independente, sem ligação à Cegid Primavera nem ao TOConline. Os ficheiros são lidos no teu navegador e não são enviados. Versão 23/12/2026.</footer>
+<footer class="limite">Ferramenta independente, sem ligação à Cegid Primavera nem ao TOConline. Os ficheiros são lidos no teu navegador e não são enviados. Versão 23/12/2026, 11h.</footer>
 <dialog id="editor" aria-labelledby="titulo">
   <div class="linha"><h2 id="titulo"></h2><button id="fechar">Fechar</button></div>
   <p id="saldo"></p>
@@ -807,7 +807,10 @@ function preencher({zip,caminho,inicio,fim,colunas,epoca}, linhas) {
     return '<row r="'+nr+'">'+celulas.join("")+'</row>';
   });
   zip[caminho] = fflate.strToU8(inicio + dados.join("") + fim);
-  return fflate.zipSync(zip);
+  // O TOConline recebe o ficheiro sem nome e reconhece o tipo pelas primeiras peças. No modelo dele, «xl/» só vem em sexto
+  // lugar e o envio dava erro. Vai na ordem em que o Excel grava.
+  const lugar = n => n === "[Content_Types].xml" ? 0 : n === "_rels/.rels" ? 1 : n === "xl/workbook.xml" ? 2 : n.startsWith("xl/") ? 3 : 4;
+  return fflate.zipSync(Object.fromEntries(Object.entries(zip).sort(([a],[b]) => lugar(a)-lugar(b))));
 }
 self.onmessage = ({data})=>{
   try {
