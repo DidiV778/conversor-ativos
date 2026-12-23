@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vv6sqWrB5J+bqup2lckJw4WvGXtCw+vBcpQhLJb8AD0=' 'sha256-IEATljPEwxErb8cO0MNrk6bUDdxReTZbFKLni3GOtZM='; style-src 'sha256-K4M6yPpRV5RVmA0nA5pGm+UwvR1MpDKE2BCSuwW6WV0='; worker-src blob:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vv6sqWrB5J+bqup2lckJw4WvGXtCw+vBcpQhLJb8AD0=' 'sha256-vCiKqtAwlUJcdORpcU4IFmmWalg999VdnKWPZQRIPas='; style-src 'sha256-K4M6yPpRV5RVmA0nA5pGm+UwvR1MpDKE2BCSuwW6WV0='; worker-src blob:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Converte os ativos fixos do Primavera v10 no ficheiro de importação do TOConline. Os ficheiros são lidos no navegador e não são enviados.">
@@ -176,7 +176,9 @@ li::marker{font-weight:bold;color:var(--marca)}
   <div role="alert" id="erro" hidden></div>
   <div role="status" id="aviso" hidden></div>
   <section id="carregar" hidden>
-    <div class="linha"><h1>Carregar ficheiros</h1><button id="exemplo">Ver com dados de exemplo</button></div>
+    <div class="linha"><h1>Carregar ficheiros</h1><div class="acoes">
+      <button id="nova" hidden>Nova empresa</button><button id="exemplo">Ver com dados de exemplo</button>
+    </div></div>
     <p>Escolhe os ficheiros da mesma empresa. Podes largar os três de uma vez, em qualquer zona.</p>
     <div id="zonas">
       <button data-tipo="bal">Balancete Contabilístico<small>Primavera · .xls ou .xlsx</small><small>Equipamentos e Ativos &gt; Balancetes &gt; Balancete Contabilístico, período 13</small><span>Escolher ficheiro</span></button>
@@ -278,14 +280,14 @@ li::marker{font-weight:bold;color:var(--marca)}
 <li>Escolhe «Importação de novos ativos» e carrega na nuvem para descarregar o ficheiro.</li>
 <li>Deixa-o como está. É a página que o preenche.</li>
 </ol>
-<p>Descarrega um modelo por empresa, porque as localizações são as dela.</p>
+<p>O mesmo modelo serve para outras empresas que só tenham a localização «Sede». Se uma tiver outras localizações, descarrega o modelo dela.</p>
 <h2 id="tutorial-6">6. Carrega os três ficheiros</h2>
 <ol>
 <li>Em «Carregar», larga o balancete, a listagem e o modelo vazio. Podem ir os três de uma vez e a ordem não interessa. A página passa logo para «Rever».</li>
 <li>A linha por cima da lista diz se a soma das fichas confere com o total do Primavera. Se houver um aviso, resolve-o primeiro.</li>
 <li>A localização, a periodicidade e «Finalizar ao importar» ficam em «Carregar». Podes voltar lá e mudá-las em qualquer altura. Com «Sim», as fichas prontas entram finalizadas e não tens de as abrir uma a uma.</li>
 </ol>
-<p>Para mudar de empresa, carrega os três ficheiros da outra.</p>
+<p>Para passar à empresa seguinte, volta a «Carregar» e usa «Nova empresa». Saem o balancete, as fichas e as respostas e fica o modelo do TOConline.</p>
 <h2 id="tutorial-7">7. Revê as fichas assinaladas</h2>
 <p>Em «Rever» aparecem só as fichas que precisam de atenção, com o motivo ao lado. Se estiver certo como está, carrega em «Confirmar». Se não, carrega em «Rever» e responde.</p>
 <table><thead><tr><th>Estado</th><th>O que quer dizer</th></tr></thead><tbody><tr><td>Pronta</td><td>Vai com a opção escolhida em «Finalizar ao importar». As que têm imparidade ficam sempre em preparação</td></tr><tr><td>Confirma</td><td>Vai, mas fica em preparação no TOConline. Depois de confirmada passa a Pronta, menos as viaturas a que falta o aceite fiscal</td></tr><tr><td>Falta</td><td>Não vai enquanto faltar o dado indicado</td></tr><tr><td>Fora</td><td>Não vai, porque escolheste «Não importar»</td></tr></tbody></table>
@@ -323,7 +325,7 @@ li::marker{font-weight:bold;color:var(--marca)}
 <li>Abre duas ou três fichas no TOConline e compara as datas, o código e a taxa com o ficheiro que carregaste. Escolhe pelo menos uma com taxa de casas decimais, como 12,5 %.</li>
 <li>O que falta para o total do Primavera são as fichas em preparação e as que não foram. Estão nos outros dois quadros.</li>
 </ol>
-<p>«Copiar quadro» leva os valores para o Excel. «Imprimir» abre a impressão do navegador, onde também podes guardar em PDF. Faz isto antes de fechares a página.</p>
+<p>«Copiar quadro» leva os valores para o Excel. «Imprimir» abre a impressão do navegador, onde também podes guardar em PDF. Faz isto antes de fechares a página ou de passares a outra empresa.</p>
 <h2 id="tutorial-11">11. Acaba as que ficaram em preparação</h2>
 <p>Em «Ativos» &gt; «Fichas e Processamento», abre cada uma, acerta o que faltava e carrega em «Finalizar». O manual só mostra como o fazer ficha a ficha. No fim, o Balancete de Ativos deve dar a soma dos quadros «Vão finalizadas» e «Ficam em preparação».</p>
 <h2 id="tutorial-12">12. Faz a depreciação do ano seguinte</h2>
@@ -350,7 +352,7 @@ li::marker{font-weight:bold;color:var(--marca)}
 <details><summary>Que ano uso?</summary><p>O último ano fechado. Para começar no TOConline em 2026, usa os saldos de 2025, período 13, com as depreciações de 2025 já processadas.</p></details>
 <details><summary>Os dados da empresa saem do computador?</summary><p>Não. Os ficheiros são lidos no teu navegador e não são enviados. A página não tem cookies nem contagem de visitas, não guarda nada e está impedida de comunicar com outros sites. O GitHub, onde está alojada, regista o endereço IP de quem a abre, como acontece em qualquer site.</p></details>
 <details><summary>Posso usá-la sem internet?</summary><p>Sim. Com a página aberta, carrega em Ctrl+S, escolhe «Página Web, apenas HTML» e guarda. Depois abre esse ficheiro com duplo clique, no Edge ou no Chrome.</p></details>
-<details><summary>Posso usá-la para várias empresas?</summary><p>Sim, uma de cada vez. Para mudar, carrega os três ficheiros da outra empresa.</p></details>
+<details><summary>Posso usá-la para várias empresas?</summary><p>Sim, uma de cada vez. Em «Carregar», usa «Nova empresa»: saem o balancete e as fichas e fica o modelo do TOConline. Se a empresa seguinte tiver outras localizações, carrega o modelo dela.</p></details>
 <details><summary>É uma página oficial?</summary><p>Não. É uma ferramenta independente, sem ligação à Cegid Primavera nem ao TOConline. Confere sempre os totais no fim.</p></details>
 <details><summary>As fichas passam também os saldos da contabilidade?</summary><p>Não. As contas 43 e 438 entram com os saldos de abertura da empresa, à parte.</p></details>
 <h2 id="perguntas-2">No Primavera</h2>
@@ -394,7 +396,7 @@ li::marker{font-weight:bold;color:var(--marca)}
 <details><summary>Vendi ou abati bens depois do fecho.</summary><p>Passam com os saldos de 31/12. Depois registas a venda ou o abate no TOConline, com a data certa.</p></details>
 <details><summary>Bens com imparidade.</summary><p>Ficam sempre em preparação, mesmo depois de confirmados. No TOConline, preenche a imparidade nos saldos iniciais e só depois finaliza.</p></details></section>
 </main>
-<footer class="limite">Ferramenta independente, sem ligação à Cegid Primavera nem ao TOConline. Os ficheiros são lidos no teu navegador e não são enviados. Versão 23/12/2026, 11h.</footer>
+<footer class="limite">Ferramenta independente, sem ligação à Cegid Primavera nem ao TOConline. Os ficheiros são lidos no teu navegador e não são enviados. Versão 23/12/2026, 12h.</footer>
 <dialog id="editor" aria-labelledby="titulo">
   <div class="linha"><h2 id="titulo"></h2><button id="fechar">Fechar</button></div>
   <p id="saldo"></p>
@@ -1081,7 +1083,7 @@ function ir(id) {
     if (b.dataset.pagina===id) b.setAttribute("aria-current","step");
     else b.removeAttribute("aria-current");
   }
-  if (id==="carregar" && completo()) mensagem("Para mudar de empresa ou de exercício, abre os três ficheiros juntos.");
+  if (id==="carregar" && completo()) mensagem("Para outra empresa ou outro ano, carrega em «Nova empresa»: saem o balancete e as fichas e fica o modelo do TOConline.");
   if (id==="rever") rever();
   if (id==="descarregar") prepararDescarga();
   if (id==="conferir") conferir();
@@ -1164,30 +1166,10 @@ async function lerFicheiros(files,exemplo=false) {
       f[item.tipo] = item;
     }
     if (tipos.has("bal") && files.length < 3 && fontes.bal && !fontes.exemplo && f.bal.ano && fontes.bal.ano && f.bal.ano !== fontes.bal.ano)
-      throw Error("O balancete é de outro ano. Para mudar de exercício, abre os três ficheiros juntos.");
+      throw Error("O balancete é de outro ano. Carrega primeiro em «Nova empresa» e depois escolhe os dois mapas.");
     const dados = verificar(f);
     if (alterado && !confirm("Tens respostas por guardar. Queres substituir os ficheiros e perder essas respostas?")) { mensagem(); return; }
-    fontes = {...f,exemplo};
-    respostas = Object.create(null);
-    alterado = false;
-    if (tipos.has("bal") || !f.bal) cabecalho(f.bal);
-    todas = false; pag = 0; $("pesquisa").value = "";
-    for (const z of todos("[data-tipo]")) {
-      const item = fontes[z.dataset.tipo];
-      z.classList.toggle("carregado",!!item);
-      z.querySelector("span").textContent = item ? item.nome : "Escolher ficheiro";
-    }
-    const m = f.modelo;
-    if (tipos.has("modelo") || !m) {
-      opcoesLista("local",m?.locais || ["Sede"]);
-      if (m?.locais.includes("Sede")) $("local").value = "Sede";
-      $("local").disabled = !m;
-      if (m) {
-        opcoesLista("codigos",m.fiscais);
-        opcoesLista("viatura",["",...m.viaturas]);
-      }
-    }
-    aplicar(dados);
+    substituir({...f,exemplo},tipos,dados);
     if (completo()) {
       ir("rever");
       if (exemplo) mensagem("Empresa fictícia. Para usar os teus ficheiros, volta a Carregar.");
@@ -1195,6 +1177,46 @@ async function lerFicheiros(files,exemplo=false) {
   } catch (e) { mensagem(e.message,true); }
   finally { ocupado = false; }
 }
+function substituir(f,tipos=new Set(),dados) {
+  fontes = f;
+  respostas = Object.create(null);
+  alterado = false;
+  resultados = []; visiveis = []; aviso = copia = "";
+  $("nova").hidden = !f.bal && !f.lista;
+  if (tipos.has("bal") || !f.bal) cabecalho(f.bal);
+  todas = false; pag = 0; $("pesquisa").value = "";
+  for (const z of todos("[data-tipo]")) {
+    const item = fontes[z.dataset.tipo];
+    z.classList.toggle("carregado",!!item);
+    z.querySelector("span").textContent = item ? item.nome : "Escolher ficheiro";
+  }
+  const m = f.modelo;
+  if (tipos.has("modelo") || !m) {
+    opcoesLista("local",m?.locais || ["Sede"]);
+    if (m?.locais.includes("Sede")) $("local").value = "Sede";
+    $("local").disabled = !m;
+    opcoesLista("codigos",m?.fiscais || []);
+    opcoesLista("viatura",m ? ["",...m.viaturas] : []);
+  }
+  aplicar(dados);
+}
+function novaEmpresa() {
+  if (alterado && !confirm("Tens respostas por guardar. Queres passar a outra empresa e perder essas respostas?")) return;
+  const {exemplo,modelo} = fontes;
+  substituir(modelo && !exemplo ? {modelo} : {});
+  if (exemplo) $("periodicidade").selectedIndex = $("finalizar").selectedIndex = 0;
+  for (const el of todos("#erro,#avisoRever,#resumo,#controlo summary,#somas,#tabela tbody,#quantas,#pagina,"+
+    "#destino,#previsao,#partes,#quadros,#titulo,#saldo,#parecer,#valores,#invalido")) el.replaceChildren();
+  atual = undefined;
+  for (const el of todos("#editor input")) { el.value = el.placeholder = ""; el.checked = false; }
+  if ($("viatura").options.length) $("viatura").options[0].textContent = $("viatura").value = "";
+  $("avisoRever").hidden = true;
+  ir("carregar");
+  mensagem(exemplo ? "Saíram os dados de exemplo. Escolhe os teus ficheiros." :
+    modelo ? "Saíram o balancete e as fichas e ficou o modelo do TOConline. Larga os dois mapas da empresa seguinte. Se ela tiver outras localizações, carrega também o modelo dela." :
+    "Saíram o balancete e as fichas. Escolhe os três ficheiros da empresa seguinte.");
+}
+$("nova").onclick = ()=>fila = fila.then(novaEmpresa);
 function controlos({posteriores}) {
   const b = fontes.bal;
   const falhas = [];
@@ -1371,13 +1393,14 @@ $("guardar").onclick = ()=>{
 };
 $("abrir").onclick = ()=>$("json").click();
 $("json").onchange = async e=>{
-  const file = e.target.files[0]; e.target.value="";
+  const origem = fontes, file = e.target.files[0]; e.target.value="";
   if (!file) return;
   try {
     conferirTamanho(file);
     let v;
     try { v = JSON.parse(await file.text()); }
     catch { throw Error("Não consegui ler as respostas. Escolhe o ficheiro que guardaste nesta página."); }
+    if (origem !== fontes) return;
     const id = identidade(), dados = v?.respostas, novas = Object.create(null);
     if (!dados || Array.isArray(dados) || typeof dados!=="object" ||
         JSON.stringify([v.ano,v.plano,v.fichas])!==JSON.stringify([id.ano,id.plano,id.fichas]))
@@ -1394,7 +1417,7 @@ $("json").onchange = async e=>{
     ir("rever"); // quem já estava em Descarregar tem de voltar a passar por lá, para o ficheiro levar estas respostas
     mensagem(!mudaram.length ? "Respostas carregadas." : "Respostas carregadas, menos as destas fichas, que mudaram nos mapas: "+
       mudaram.slice(0,10).join(", ")+(mudaram.length>10 ? " e mais "+(mudaram.length-10) : "")+". Volta a vê-las.");
-  } catch (err) { mensagem(err.message,true); }
+  } catch (err) { if (origem === fontes) mensagem(err.message,true); }
 };
 addEventListener("beforeunload",e=>{
   if (alterado) {e.preventDefault(); e.returnValue="";}
