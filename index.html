@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vv6sqWrB5J+bqup2lckJw4WvGXtCw+vBcpQhLJb8AD0=' 'sha256-i5nVSqmHVbxHAExc+nMBy1IXWSYu/3dSJIb7vfNiso4='; style-src 'sha256-M9a/aCS7ZZjyvT5CNyIwwgBpe6jjW0FL9V4ld0sn+WQ='; worker-src blob:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vv6sqWrB5J+bqup2lckJw4WvGXtCw+vBcpQhLJb8AD0=' 'sha256-IEATljPEwxErb8cO0MNrk6bUDdxReTZbFKLni3GOtZM='; style-src 'sha256-K4M6yPpRV5RVmA0nA5pGm+UwvR1MpDKE2BCSuwW6WV0='; worker-src blob:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Converte os ativos fixos do Primavera v10 no ficheiro de importação do TOConline. Os ficheiros são lidos no navegador e não são enviados.">
@@ -100,6 +100,7 @@ footer{border-top:1px solid var(--linha);padding:16px 0 24px;color:var(--suave);
 #indice a{text-decoration:none}
 #indice a:hover{text-decoration:underline}
 #tutorial table{font-size:.94em;margin:16px 0}
+#tutorial img{display:block;max-width:100%;height:auto;margin:10px 0;border:1px solid var(--linha)}
 #tutorial td:first-child{font-weight:600;vertical-align:top;white-space:nowrap}
 ol,ul{padding-left:1.6em}
 li{padding-left:4px;margin-bottom:7px}
@@ -178,8 +179,8 @@ li::marker{font-weight:bold;color:var(--marca)}
     <div class="linha"><h1>Carregar ficheiros</h1><button id="exemplo">Ver com dados de exemplo</button></div>
     <p>Escolhe os ficheiros da mesma empresa. Podes largar os três de uma vez, em qualquer zona.</p>
     <div id="zonas">
-      <button data-tipo="bal">Balancete Contabilístico<small>Primavera · .xls ou .xlsx</small><small>Finanças &gt; Equipamentos e Ativos &gt; Exploração &gt; Balancetes &gt; Balancete Contabilístico, período 13</small><span>Escolher ficheiro</span></button>
-      <button data-tipo="lista">Fichas<small>Primavera · .xls ou .xlsx</small><small>Lista de fichas do módulo Equipamentos e Ativos, sem filtros</small><span>Escolher ficheiro</span></button>
+      <button data-tipo="bal">Balancete Contabilístico<small>Primavera · .xls ou .xlsx</small><small>Equipamentos e Ativos &gt; Balancetes &gt; Balancete Contabilístico, período 13</small><span>Escolher ficheiro</span></button>
+      <button data-tipo="lista">Fichas<small>Primavera · .xls ou .xlsx</small><small>Equipamentos e Ativos &gt; Fichas, com as colunas do passo 4 do Tutorial</small><span>Escolher ficheiro</span></button>
       <button data-tipo="modelo">Modelo vazio de importação<small>TOConline · .xlsx</small><small>Ativos &gt; Fichas e Processamento &gt; Importar ativos &gt; Importação de novos ativos</small><span>Escolher ficheiro</span></button>
     </div>
     <input type="file" id="ficheiros" accept=".xls,.xlsx" multiple hidden>
@@ -246,7 +247,7 @@ li::marker{font-weight:bold;color:var(--marca)}
 <h2 id="tutorial-2">2. Escolhe o plano de depreciação</h2>
 <p>Uma empresa pode ter mais do que um plano no Primavera, e um deles pode estar parado há anos. O certo é o que bate com a contabilidade.</p>
 <ol>
-<li>No Primavera abre «Finanças» &gt; «Equipamentos e Ativos» &gt; «Exploração» &gt; «Balancetes» &gt; «Balancete Contabilístico».</li>
+<li>No Primavera, abre o separador «Equipamentos e Ativos», carrega em «Balancetes» e escolhe «Balancete Contabilístico».<img width="435" height="241" alt="Primavera v10: no separador «Equipamentos e Ativos», o botão «Balancetes» abre um menu com «Balancete Contabilístico»" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbMAAADxCAMAAAB21KlmAAABIFBMVEX//////+T//8Tw8PDw8MH/5/3/4qbw1Z3/0P/h///V8PDV8Lrv7+/t7e3j7Pfi7Pjp6enh5//d4ejd0u/T09PV1Z3Pz8/Pz6bD///E/8q17vCm4v+d1fCt0b9/0P/xvqrPvJ7FxcW4uMStra2trY/Sn3+3jF2srKyOutKGxP+Zu6Seq7JpuflkpuCDo79vod2SjdVfmM5IhtR7c96AeXVaa/9Ce68zn/8zhv8za/8AgO6VYVBhYZ1hYX2AQYCGQWSDQUdkQXt0QVthQXZoQUFhQUF+QGBBYaFPWX1ZQVdBQYFBQWFAQEBDOMouMZIpKSkAXuYAOMwAHGYAHGUAG2IAGmAAGVsAGFcAF1UAFUsAE0UAE0QAET4AEDoAEDkAAAA3HXZ8AAASL0lEQVR42u2diXvaxhLASURMjJvn1o4TB5N88SESEl/EmNgFu6QJwYeq5mrSvPa1//9/8XZmdlerAxAgDBKznw06dlbS/DSz49VYm/vIJVxe53K5ux8/LOZy9377WSzfO12B79WV3z5+/AAf+PlhRWz+gD+7tPNDESosksDHj7tKRGzJ5Q5h8TV9QaGtR1roFjT0mkR24VNtk4fUJceABpef787U6TCzQUUYy63fmBkXZsbMuDAzLsyMmbEKmBkXZsaFmTEzLsyMCzPLJrPTmSzWLJdpK4eZMTNmxsyYGTNjZsyMmTEzZsbMmFkizE4W7xyXjplZmpjtru7mVtnO5tw3YgqtuBnE16owY3FDnPxUgoTX3CrkvR6e6n0/oX3TCpo8psUuwi9Kid0bd45VG8fUMtWqLlJNo7n+zDqO41yXLVt81axCq2iJj7WOc/VQ7LgqWVa+2S1ahU5DVK1017D2i05N1DprOg4Kkaiog1/4DS1aJJunamfQpGg93ywHBfoxU8qCrxO6LPg60pcGegipFnOL4WtVaU9vlboiDUstSm2JtVzo8Eenp0+OduEg66sC1yHqW/8uihNR+6BFuXJ6qhiKL0MKF2hNtmzU8jXXnxlQsixbgMm3a5JZkX5wq2BTVh+tNaxNa2IRq0vR/Puyld+3LNpIBSta6k4o5kksKNCHmaEQ8SsvC9ZwR1nqIaRaVMS62KG0J+5ubQg+XSl1imbRggLH30CW2BSewO5dH7PT9SNv37FR0c9MSu2uPgF7pDVq+cTHzGxuMDPQHxqYn1n+vGTZtQrYn/io7CtmLbuhmSnRJVGXQHnMUNZjJtbFT0igDzNDIa/vqsuC7/VD1YMJPYRUS8yOZGAiVUhbfbqSWqRmYS3IbPHIqL0uSD9ZNZm9vnNs7DMqat9INEhq45Dq45psGWrhxmBzA31jl1jkzx+G7EzYhvgEDT8UxNZU7UpVMStI0VLFaRAzrIMbUdZk1rBI0CfQh5m6AnRf8rL0XUkI4EIDqiVFPAFvqTerrb6qSovYLKzlIo9vcJHW/hO51DvHpz2ZmRaEUnSrqTVfy7Ax0NxgOytEMOug5sGlvS+Lz4pTLWg7K9Kij5kwK4Tg2RnJGszy54/qpZBADGakJ7osxWyDblDSQ0C1KoC4azDDL19VKe01G4pB1kMGvLvq2RneKzF8I0ntYuSi1tbDvtHX3Mi+Edwbxhmw/qZkMLPs/YBv1CA8ZiRrMLMqL2phgXi+kW7zxaNT7RtPlB4iVKvkj4K+0dSV1iI2i2sDYhD4umP4xlysGISkNsRmYc9yLSoGMZqLH4NUUZ/UWUmlNquwU7HymOXbXX8MUvDBsTzZorHZdqphgXgxCF0uXJaKQaAnJz1ExSAnq+Ydvx4Vg3hahGZhLRcVt971xfOvDWZi+6EZrB4ZsT6dBMS4UooMsara2A3E+v7mYsf6VeqMuuAXMTCXSs2/f6GYUayvUJHKSRRieozwdawvZWWI2YG/HMiuAgIxY/0jqaWqF+ufKIe0GxHrb8gQ3vgTISd1Qro6MrQomoWvtP1NHbzn0/U39cnqRP6mnvVxkErotk8Ps43cfDLjsStmxsyYGTNjZsyMmTGz6TCzuKStMDNmxmUmmG2PWVjJzIyZMbN5YNZyw6U1GrOoprbin/z9GVDgFM4hN1hbQQbuvYgyGrPIppjZIGaDtcXMMsFsKPfYn9k47nFy+oo6q+jTmrJv7HFaEczcleVwGY1ZZFNTZ+auxPUA02AW0NZWPGbLyTFbngyz1siRTdhpb2/T74wyc+MyO8BiirZGZRZuamt8ZkFL2RqWWUz3OA1mAW2NwcxNjpmbALOAX3OHYyYuM8pph++mNDELFzc535gkM7whkBmZSlw785+Y68rfNPvG9DAT7Ulm8e2t14kxsxtnJgwuPrPokv4YxCtj92e+ptjOBvRnA7TVg5l3HQf0OzqzcFNJMMNuzNefDWdns+8be2srrcxCcWPm+rPsMQvaWa8eKd3MljNtZ+4Q8Q0zmyozz84yx2zY8cawolvJMdtiO4vHrJezj8VsnDHicFMJjBEHxhtXssjsP26vYbl0MgsO8bYgBskYM7fnWOpAZsvJMcPnA6qMxcwo+i5AX5KdWN/tPQA+aBxkfGb+ptzYQfn9mMjAwGghO+MgozALXYyb2DNP103AN3pecRmG45dxAQ4Xq3ERBGXQzibILDa0vsyM5vAHL9L9T3z3mCVmrbCi4R5GZlHk+t3Ovcb13SSZLbuuvkhXxFpzyAzQRDKjnyHziKPzQeJBuz9ku3CRsbu0ragTW0lp3HgDzBKwsy3/H57GJcbtLbeiHp+1ZvHvMzeOnbWSY7Y1of7MULniRpfnJqvAWRgHCV9UjH+j0MCGZxYZ8iWqL/mXtDt0Is/MMgtlgYWg3fT/xST995nHbALIpsJs8G0ex8yMMjazpMdB1A3gTgLZjDCzrOna2Uzri5kxM2bGzJgZM2NmzIyZMbMsM9u5eDk+M/u6PPa7hSetL/MEe53sNJgVe5xjkBm8J7s2iFnkHtUOzsPjrZT1W9WDmoJDyTd6W33PztAXypRGgREsck6gLDATNBSREZnJuXQGai6++Rn6Gs5k+x7CN8XFTDJzzlrNq5INb5GHd8nX6BXztpxMxces0t2Gt83vCzLyGwS2d96Jz50ObGg7TgOXoKLip70hzcPThNfW4/HQzmz5qnx6e76euAWnRoL1vGizKqsXzdOKYobtiEMIK1UXBbNpPW+KQ6p9ojm8UNsxjhlipmVFHSlZjJSYip0VOlVSKU4MkW8LhTYKb0pWpRT0jQKFKJUuWZP47tS2Kxcv2sJl7rxFM4QfXNq5fLld9zOT8/CIo+GUOnAUmI8HjvTovASOUh5U+Uba1axK4g2vRi/fKNvpACB1UYXLsug67e6S3oezARXl3kCLpkWhrKUlW8VIiekwwzk3aGYImsyj8OZR2+gbTN8ojMi5ML4BDxDcwWkhXso9zvWLd9cvA75Rz8Njqbl5BLHWEhyJKKmDKjujXbRC1Zfa/i4raGdeT+hd1JqcV2bN3CfnrHC6wRb18ZWsUMZDJRkpMTVmcEN5k+bArZT3Ts1j9rZ+uY+UduS3x4wcIZkadW2amnKNah4euGkvKQJZwzlddLxBBy0Y073QrsKlCljyPo2FmOlP76I0M3Mf/NAlB1pUzLwjCmZqSpNIiWkwK6lLBJfxpiR94wEGdsH+DPk0L3b0NzAj3/gOY0rhEmlpp7W98+u+j5k3Dw8pw0Y7W4MjPW6DJ1MHVZrHXWUQK6jq5mlFMMtTO8b8Wba2syVzH07fhHsDLVqGPJ2s3VCtrkVKTCkGgemjHPyuyBgEOv5aKNYXhiM677MLikHOJDP0hjV0lrC/QW5TxCUNv2/05uHBecqcsxb5Rpyhk7yOnGpT+0a1qyqrL7X9c2tGxSDSo+mLUsyKvn3iQnFvsEXtG0lWzq4mJSMleByEx0GYGTNjZsyMmaWJ2eDxKdtpFGrMbFaZ2U4geMPIrlxxqsxsRpnhbKcvi0NZ4dwzq//777/1EZldCtnLeMxoINgyplDFVZpVWO2GEdhH3hAujVhbPU4ynr4GXN6Y0tOys3rfs9oeAO0ypp2dy9FDGFeAKdtLvlmH88Y4sR7CpVEZpbz6iPqqj4FsoPTUfGN9DN94Gdc3qseScsjRWM03ne6aMU6sh3DX5Ohnj5OMq6/6WCqqz3F/pjqpgh5ypIHh92XLWIcRWD2E62PG/dnNM2tXPUh2d0mtynm/l4xxYj2Eu2T4RmY2BWYUelBsfybHbIterG+OE6sh3KIXgzAzHgdhZsyMmTEzZsbMmNmsM3uWtTIPzHLZKvPB7EGWCjNjZsyMmTGzKGYrP/74ww9zwcx7wW/amT24v/LjfDAzXqSdcmbPtu7PC7N72bC03LPff+/KJ+TwoBUSHOCZQk0nE8m1TDAzZksM6OHhO3G1B2rl1+dx9bcJ/1q42WuvbOjp5XNcqjTUDrFlHGb1Z80dyYyeqcITvfw+JRO1a3ItI8yW9Vu+3bB2n759PJiZf9/TjuD8dL9XFf+SrDfEHdGb2WbBY5Y/L0EuikomokyVzPhG87XMYT1rZcZmttk86FvFv7S5ORlmYF0Vp6GSiQQ/XMuSncmp7cJ6toXrEq6ugStyoS46BvKAB8KonKsX8C9OuAQ2qS1TbBAVqPpDrCLldzpCXrRHP9DOPuxGhKpR52AMZsaz8oZmhmvZYaYmCHHD/RlikAqWC+8aD+yrx5vNmsJaUwZpw6anZ9J03h1gp0XVpSGh/MUmdWb0A3eFMmnZKEmOY2cqRSh//kj6Rk0uS8wiYhDob4TuIJEUmekF8UvmBBZBFkJLhp3hd/NAVkdmWp6208/TTk0zk42S5PAxyGPgY6Np2Vcl+McAeC8BxSByLVvM3EhmoncSKtxsPieN0kJAvf5gRfVnYWae/KbBTISOzkECzESsv6L/6R/fCNSkkB9i/aqVl2szW4bvz8o9mAk7s5Uv0wumG1Mekpag2A7Gjejh3j42mEl5UZG2a49bqYV9o7oFhvGNK/es9JZR4kZg5ob6s2uMCy5UtEALEpIKFyC4aMglFXyIv8/E1/VzHXyKKkq+TrGJ6s+w02ySh9WNXj9/wMx6jREbzNwHborHQeaI2QNmlj5mD5Z7jV0xsxtltjmwBJ+fpXycWDCrP9vaTHHJfRpYMvfM85+//vzj86f0FmbGzJgZM2NmIzLLWE4qM2NmzIyZMbN5Znaos66YWVqYGfmNzCwtzIz8RmaWFmZGfmNADbfb8IRXrfyyEVd9t5qO012MW9vf8HCyc8vMyG8Ma3PhzfpgZv59Cx3BeaHcp0bvXRGyMW+WOWPm5TeGtak1FpvZrWZ1ENWeu6JkmVkPO5P5jWFtFV7lchXHeYUrcmHHcfbIi1WFYcAryGA7LIFNasvEDVQbvOyr27/Ur9YX4CXtUpbq7IM1B2Tl3QLVnqvGnSozM5jp/MZwf4aqBP3R7Q4L7Ve5wtX6reaewrqnDLIAmxZaix7xPVkba7T3xK/AfLkBdwIdoZqzrzciZcUvViNRFGNmAWYRMQhYgNBUwXGkXtWC+CWTgPsfLGhDLhm24u2SxHX3WKkudPaojmAEbQVl1TGgmiHGzALM3EhmoocRCrvV3CBMtGAww09fsKL6JG9XmFkuZ6OrU8yCsronFdWYWa/+rNyDGTiy7qL4BFelFqivQd/Y3tPua0+KFRyM/YxdHjN0ckjI3jN8Y1AW2BWuN7CaX4yZmXEjMHND/dk1mJpzgealF6T6ZQwivFpFhgmvtFcUf2PhBlW7Qouw8RqdLHWUYkHGIH5Zsb0hbhKsJhu/3uAYRF6rmd+Yc3kcJBXj+swshc9ilnuNXTGzGX9+lvZxYn7mycyYGTNjZsyMmTEzZsbMmBkzY2bM7IaZcX5jCsf1Ob8xhc9iOL8xhc/PEs5vRKm96H2Vq0fPFplZMs+pE8xv7JcWd6gSQZhZIs+pk8pvHCLhmJmNY2cJ5jfqpDrKAwlUxnwPqKlTHJnZSMwSzW+kXlAx81WmLEWqqVIcmdkYzJLKbwzYWTCxDpIboWbSPRvnN46R3ziYmaxps28crz9LLr+RmMkMxUBlzFLUNe09ZjZe3JhUfqOMGylDMVT5mnIcnVc6xZGZDT1GfEP5jZP7w4zzGydWbh8ys+SexdxIfmMl0YCDn59xfiM/82RmzIyZMTNmxsyYGTNjZsyMmTEzZjY8M85vTOG4Puc3pvBZDOc3pvD52QTyG/3v8hjwpipmNtpz6oTzG+3o12ZOMo2O8xvHzG/sUZmZJWlnCec3YvaOflujTMvy6plvcGRmozFLNr+RfKPxtkYpXdgzXsWYdHoj5zeOld9IpI1X+Ok3NEa8wZGZjcMs2fzGIDN/Pe8Njsxs9P4s6fxG822N6FD3/NuSTm/k/MYE8huNtzXe1m9o9F7FmHR6I+c3Jpwmd76em3jh/MZES6G7yMySfRYz4fzGhc71TfwTIec38hgxP/NkZsyMmTEzZsbMmBkzk8yyVuaAGZYv377//b9/slH+/v7ty1ww+/r9+3//ykb5/v3rXDD7/MfXb39mpHz7mmrXGJ/Z5y9f/shI+fLl81wwA2rZKZ8+zQczLsyMCzNjZlyYGRdmxsy4MDMuzIwLM2NmXJgZF2bGzLgwMy7MjJlxYWZcmBkz48LMuDAzLswsneX/YemxwwDlWd4AAAAASUVORK5CYII="></li>
 <li>Escolhe o plano, o exercício (2025) e o período 13. Carrega em «Atualizar».</li>
 <li>Compara a depreciação acumulada de cada conta com o balancete geral: 431 com 4381, 432 com 4382, 433 com 4383, 434 com 4384, 435 com 4385, 437 com 4387 e 44 com 448.</li>
 <li>Se não bater, repete com o outro plano. Usa o que bate, mesmo que se chame «Fiscal».</li>
@@ -260,12 +261,15 @@ li::marker{font-weight:bold;color:var(--marca)}
 <li>Abre o ficheiro. A primeira linha deve dizer «Balancete Contabilístico ( 13 / 2025 )» e a terceira «Plano: 001» ou outro número. Se não trouxer estas linhas, não faz mal: a página pede-te o ano e o plano.</li>
 </ol>
 <h2 id="tutorial-4">4. Exporta a listagem Fichas</h2>
-<p>Esta lista dá as datas, os códigos fiscais e as taxas.</p>
+<p>Esta lista dá as datas, os códigos fiscais e as taxas. No Primavera abre só com cinco colunas, e a página precisa de mais.</p>
 <ol>
-<li>Abre a lista de fichas no módulo «Equipamentos e Ativos» e tira os filtros.</li>
-<li>Confirma que tem estas colunas, com estes nomes: Ficha, Descrição, Conta, Data Aquisição, Data Utilização, Valor Aquisição, Valor Residual, Classificação Fiscal, Taxa Manual, Vida Manual, N.º Elementos, Taxa Depreciação (Efetiva), Plano. A ordem não interessa e pode ter outras. Se faltar alguma, acrescenta-a nas colunas da grelha.</li>
-<li>Exporta para Excel como no passo anterior.</li>
+<li>No separador «Equipamentos e Ativos», abre «Fichas».</li>
+<li>Na barra da lista, carrega em «Campos». Procura as colunas da tabela em baixo e acrescenta-as. Os títulos têm de ser estes, a ordem não interessa e podes deixar outras.</li>
+<li>Carrega em «Gravar Como» e dá um nome à lista. Da próxima vez, escolhe-a em «Listas».</li>
+<li>Deixa vazia a linha de filtros, por baixo dos títulos, para virem as fichas todas.</li>
+<li>Carrega com o botão direito na lista, escolhe «Exportar» e grava em Excel.</li>
 </ol>
+<table><thead><tr><th>Coluna</th><th>Para que serve</th></tr></thead><tbody><tr><td>Obrigatórias</td><td>Ficha, Descrição, Conta, Data Aquisição, Valor Aquisição, Classificação Fiscal e Taxa Depreciação (Efetiva). Sem elas a página não aceita a listagem</td></tr><tr><td>Plano</td><td>Separa os planos. Faz falta se a empresa tiver mais do que um</td></tr><tr><td>Data Utilização</td><td>Início da depreciação. Sem ela vai a data de aquisição</td></tr><tr><td>Valor Residual</td><td>Sem ela conta como zero</td></tr><tr><td>Taxa Manual</td><td>Sem ela vai a taxa efetiva, que pode ser outra</td></tr><tr><td>Vida Manual</td><td>Sem ela os anos são calculados pela taxa</td></tr><tr><td>N.º Elementos</td><td>Sem ela vai 1</td></tr></tbody></table>
 <p>É normal a lista trazer mais fichas do que o balancete. Inclui as abatidas e vendidas, e uma linha por cada plano. A página usa só as que estão no balancete.</p>
 <h2 id="tutorial-5">5. Descarrega o modelo vazio do TOConline</h2>
 <ol>
@@ -333,6 +337,7 @@ li::marker{font-weight:bold;color:var(--marca)}
 <h2 id="tutorial-13">Fontes</h2>
 <ul>
 <li><a href="https://help.ila.cegid.com/primavera/docs/1601981170" target="_blank" rel="noopener noreferrer">Primavera, balancetes dos ativos</a></li>
+<li><a href="https://help.ila.cegid.com/primavera/docs/1592857135" target="_blank" rel="noopener noreferrer">Primavera, operações sobre listas</a></li>
 <li><a href="https://manual.toconline.pt/support/solutions/articles/3000114919" target="_blank" rel="noopener noreferrer">TOConline, criar e importar fichas de ativos</a></li>
 <li><a href="https://manual.toconline.pt/support/solutions/articles/3000114966" target="_blank" rel="noopener noreferrer">TOConline, depreciação de ativos</a></li>
 <li><a href="https://manual.toconline.pt/support/solutions/articles/3000114887" target="_blank" rel="noopener noreferrer">TOConline, sugestões de ativos</a></li>
@@ -354,9 +359,10 @@ li::marker{font-weight:bold;color:var(--marca)}
 <details><summary>O balancete saiu sem o ano nem o plano no topo.</summary><p>A página pede-os nas definições, em «Ano do balancete» e «Plano de depreciação».</p></details>
 <h2 id="perguntas-3">Na página</h2>
 <details><summary>Diz que não reconhece o ficheiro.</summary><p>Exporta de novo em Excel, com a linha dos títulos. Os nomes das colunas têm de ser os do Primavera. Um ficheiro com palavra-passe não abre.</p></details>
+<details><summary>Diz que faltam colunas na listagem.</summary><p>A lista de fichas do Primavera abre só com cinco. Acrescenta as que a página indica, com o botão «Campos», e exporta de novo. O passo 4 do Tutorial tem a lista completa.</p></details>
 <details><summary>Diz que o modelo já tem dados.</summary><p>Descarrega outro modelo vazio em «Importação de novos ativos». O ficheiro da «Atualização em lote» não serve.</p></details>
 <details><summary>A soma não bate com o total.</summary><p>O mapa pode estar incompleto. Exporta-o outra vez, sem filtros.</p></details>
-<details><summary>Uma ficha não está na listagem.</summary><p>Exporta a listagem sem filtros e confirma que tem o plano certo. Se continuar a faltar, escolhe «Não importar» e cria essa ficha à mão.</p></details>
+<details><summary>Uma ficha não está na listagem.</summary><p>Exporta a listagem com a linha de filtros vazia e confirma que tem o plano certo. Se continuar a faltar, escolhe «Não importar» e cria essa ficha à mão.</p></details>
 <details><summary>Posso corrigir uma data ou uma descrição?</summary><p>Na página, não. Corrige na listagem Fichas, em Excel, e volta a carregar os três ficheiros. Guarda antes as respostas. Quando as abrires, ficam de fora só as das fichas que mudaste, para as veres outra vez.</p></details>
 <details><summary>Fechei a página e perdi as respostas.</summary><p>A página não guarda nada sozinha. Usa «Guardar respostas» antes de fechar. Quando voltares, carrega os mesmos três ficheiros e usa «Abrir respostas».</p></details>
 <details><summary>O ficheiro das respostas tem dados da empresa?</summary><p>Tem: referências, descrições e valores das fichas. Guarda-o na pasta da empresa, junto dos mapas.</p></details>
@@ -387,7 +393,7 @@ li::marker{font-weight:bold;color:var(--marca)}
 <details><summary>Vendi ou abati bens depois do fecho.</summary><p>Passam com os saldos de 31/12. Depois registas a venda ou o abate no TOConline, com a data certa.</p></details>
 <details><summary>Bens com imparidade.</summary><p>Ficam sempre em preparação, mesmo depois de confirmados. No TOConline, preenche a imparidade nos saldos iniciais e só depois finaliza.</p></details></section>
 </main>
-<footer class="limite">Ferramenta independente, sem ligação à Cegid Primavera nem ao TOConline. Os ficheiros são lidos no teu navegador e não são enviados. Versão 22/12/2026.</footer>
+<footer class="limite">Ferramenta independente, sem ligação à Cegid Primavera nem ao TOConline. Os ficheiros são lidos no teu navegador e não são enviados. Versão 23/12/2026.</footer>
 <dialog id="editor" aria-labelledby="titulo">
   <div class="linha"><h2 id="titulo"></h2><button id="fechar">Fechar</button></div>
   <p id="saldo"></p>
@@ -704,8 +710,11 @@ function lerBalancete(rows, h) {
 function lerLista(rows,h,epoca) {
   const H = rows[h], obrigatorios = ["Ficha","Descrição","Conta","Data Aquisição","Valor Aquisição",
     "Classificação Fiscal","Taxa Depreciação (Efetiva)"];
-  exigir(H,obrigatorios,"Fichas");
   const campos = [...obrigatorios,"Plano","Data Utilização","Valor Residual","Taxa Manual","Vida Manual","N.º Elementos"];
+  const faltam = campos.filter(k => !H.includes(k)).join(", ");
+  if (obrigatorios.some(k => !H.includes(k)))
+    throw Error("Faltam colunas na listagem Fichas: "+faltam+". No Primavera, acrescenta-as em «Campos» e exporta de novo. O passo 4 do Tutorial explica como.");
+  exigir(H,obrigatorios,"Fichas");
   const colunas = campos.map(k => [k,H.indexOf(k)]).filter(([,i])=>i>=0);
   const anos = new Set();
   for (const m of rows.slice(0,h).flat().join(" ").matchAll(/(?:Exercício|Ano)\s*:?\s*(\d{4})\b/gi)) anos.add(+m[1]);
@@ -728,7 +737,9 @@ function lerLista(rows,h,epoca) {
     lista.push(x);
   }
   if (!lista.length) throw Error("A listagem Fichas está vazia. Exporta as fichas com o plano.");
-  return {tipo:"lista",lista,anos:[...anos]};
+  // As outras podem faltar, mas uma taxa manual ou um valor residual perdido passava sem ninguém dar por isso.
+  const avisos = faltam ? ["A listagem Fichas não tem estas colunas: "+faltam+". Acrescenta-as e exporta de novo, ou confirma que não fazem falta nesta empresa."] : [];
+  return {tipo:"lista",lista,avisos,anos:[...anos]};
 }
 function ler(bytes, nome) {
   if (!/\.xlsx?$/i.test(nome) || ![0x50,0xd0,0x09].includes(bytes[0]))
@@ -1192,8 +1203,8 @@ function controlos({posteriores}) {
   aviso = [falhas.length && falhas.join(". ")+". O mapa pode estar incompleto: exporta-o outra vez sem filtros.",
     outras*4 > pares.filter(p=>p.x).length && outras+" fichas têm outra descrição na listagem. Confirma que os dois mapas são da mesma empresa."]
     .filter(Boolean).join(" ");
-  $("avisoRever").textContent = b.avisos.join(" ");
-  $("avisoRever").hidden = !b.avisos.length;
+  $("avisoRever").textContent = [...b.avisos,...fontes.lista.avisos].join(" ");
+  $("avisoRever").hidden = !$("avisoRever").textContent;
   if (posteriores) $("somas").append(criar("p",posteriores+(posteriores===1 ? " ficha da listagem foi comprada" : " fichas da listagem foram compradas")+
     " depois de "+b.ano+". Cria "+(posteriores===1 ? "essa ficha" : "essas fichas")+" no TOConline como compras do ano."));
   $("controlo").open = !!aviso || !!posteriores;
